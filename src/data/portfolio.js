@@ -7,7 +7,7 @@ export const profile = {
   location: 'Chennai, India',
   headline: 'Full Stack Engineer building production web apps, end to end.',
   summary:
-    '5 years shipping React, Next.js and Svelte frontends, Node.js and Java backends, and Azure deployments with GitLab CI/CD — for state government water utilities and global clients like Veolia and Suez.',
+    '5 years shipping React, Next.js and Svelte frontends, React Native mobile apps, Node.js, Java and Python backends, and Azure and DigitalOcean deployments with CI/CD — for state government water utilities and global clients like Veolia and Suez.',
   email: 'karventhanp27042000@gmail.com',
   phone: '+91 6380601442',
   github: 'https://github.com/karventhanp',
@@ -84,18 +84,26 @@ export const projects = [
     result: 'Enterprise-grade auth flows',
     tags: ['React', 'TypeScript', 'OAuth 2.0'],
   },
+  {
+    org: 'Personal project',
+    title: 'Meimai – Tamil-first civic & social app',
+    description:
+      'People post news and updates for their area, and posts roll up automatically into district and state feeds. You choose what you see by picking an area, with no algorithm deciding for you.',
+    result: 'Built solo, end to end · Mobile app, backend, cloud and phone + OTP login',
+    tags: ['React Native (Expo)', 'Django', 'PostgreSQL', 'DigitalOcean', 'Cloudflare'],
+  },
 ];
 
 export const skills = [
   {
     group: 'Frontend',
-    items: ['React.js', 'Next.js', 'Svelte', 'TypeScript', 'JavaScript (ES6+)', 'Redux', 'Zustand', 'Tailwind CSS', 'Angular', 'Vue.js', 'HTML5/CSS3'],
+    items: ['React.js', 'Next.js', 'Svelte', 'TypeScript', 'JavaScript (ES6+)', 'React Native (Expo)', 'Redux', 'Zustand', 'Tailwind CSS', 'Angular', 'Vue.js', 'HTML5/CSS3'],
   },
-  { group: 'Backend', items: ['Node.js', 'Express', 'Java', 'REST API design', 'AWS Lambda', 'MongoDB'] },
-  { group: 'Cloud & DevOps', items: ['Microsoft Azure', 'GitLab CI/CD', 'Multi-environment pipelines', 'Git'] },
+  { group: 'Backend', items: ['Node.js', 'Express', 'Java', 'Python', 'Django', 'REST API design', 'AWS Lambda', 'PostgreSQL', 'MongoDB'] },
+  { group: 'Cloud & DevOps', items: ['Microsoft Azure', 'DigitalOcean', 'Cloudflare R2', 'GitLab CI/CD', 'Multi-environment pipelines', 'Git'] },
   {
     group: 'Integrations & Auth',
-    items: ['ArcGIS Maps SDK', 'GeoJSON / KML', 'Keycloak', 'OAuth 2.0 / OIDC', 'Jira API', 'Zoho API'],
+    items: ['ArcGIS Maps SDK', 'GeoJSON / KML', 'Keycloak', 'OAuth 2.0 / OIDC', 'Phone OTP auth', 'Jira API', 'Zoho API'],
   },
   { group: 'Leadership', items: ['Team management', 'Sprint planning', 'Requirements', 'Code review', 'Agile / Scrum'] },
 ];
