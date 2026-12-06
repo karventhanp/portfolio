@@ -1,95 +1,65 @@
 import React from 'react';
-import { ArrowDown, Github, Linkedin, Mail } from 'lucide-react';
-import { Button } from './ui/button';
+import { profile, stats } from '../data/portfolio';
 
 const Hero = () => {
-  const scrollToSection = (id) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
-    <section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
-      {/* Animated background elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl top-20 left-10 animate-pulse"></div>
-        <div className="absolute w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl bottom-20 right-10 animate-pulse" style={{ animationDelay: '1s' }}></div>
-      </div>
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="mb-6">
-            <span className="inline-block px-4 py-2 bg-cyan-500/10 border border-cyan-500/20 rounded-full text-cyan-500 dark:text-cyan-400 text-sm font-medium mb-6">
-              Senior Frontend Engineer
-            </span>
-          </div>
-          
-          <h1 className="text-5xl md:text-7xl font-bold mb-6">
-            <span className="text-gray-900 dark:text-white">Hi, I'm </span>
-            <span className="bg-gradient-to-r from-cyan-400 via-emerald-400 to-cyan-400 bg-clip-text text-transparent">
-              Karventhan P
-            </span>
-          </h1>
-          
-          <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-400 mb-8 max-w-2xl mx-auto">
-            Software engineer with over 4 years of experience specializing in React.js, Next.js, and TypeScript. 
-            Demonstrated expertise in optimizing data and integrating APIs to deliver effective solutions for 
-            state and international clients.
+    <section id="top" className="scroll-mt-20">
+      <div className="flex flex-col gap-10 py-14 sm:py-20 md:flex-row md:items-center md:gap-14 lg:py-24">
+        <div className="flex min-w-0 flex-1 flex-col gap-6">
+          <p className="flex items-center gap-2 text-sm text-stone-600 dark:text-stone-400">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-green-600" aria-hidden="true"></span>
+            {profile.currentPosition} · {profile.location}
           </p>
-
-          <div className="flex flex-wrap gap-4 justify-center mb-12">
-            <Button
-              onClick={() => scrollToSection('projects')}
-              className="bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-600 hover:to-emerald-600 text-white border-none px-8 py-6 text-lg"
+          <h1 className="text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+            {profile.headline}
+          </h1>
+          <p className="max-w-2xl text-lg leading-relaxed text-stone-600 sm:text-xl dark:text-stone-400">
+            {profile.summary}
+          </p>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <a
+              href="#projects"
+              className="rounded-lg bg-blue-700 px-5 py-3.5 font-semibold text-white hover:bg-blue-800 dark:bg-blue-500 dark:text-stone-950 dark:hover:bg-blue-400"
             >
-              View My Work
-            </Button>
-            <Button
-              onClick={() => scrollToSection('contact')}
-              variant="outline"
-              className="border-cyan-500/50 text-cyan-600 dark:text-cyan-400 hover:bg-cyan-500/10 px-8 py-6 text-lg"
+              View my work
+            </a>
+            <a
+              href="#contact"
+              className="rounded-lg border border-stone-300 px-5 py-3.5 font-semibold hover:bg-stone-100 dark:border-stone-700 dark:hover:bg-stone-900"
             >
-              Get In Touch
-            </Button>
+              Get in touch
+            </a>
           </div>
-
-          {/* Social Links */}
-          <div className="flex gap-6 justify-center">
-            <a
-              href="https://github.com/karventhanp"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-600 dark:text-gray-400 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors hover:scale-110 transform"
-            >
-              <Github size={24} />
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-[15px] text-stone-600 dark:text-stone-400">
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="hover:text-blue-700 dark:hover:text-blue-400">
+              GitHub ↗
             </a>
-            <a
-              href="https://linkedin.com/in/karventhanp"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-600 dark:text-gray-400 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors hover:scale-110 transform"
-            >
-              <Linkedin size={24} />
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-blue-700 dark:hover:text-blue-400">
+              LinkedIn ↗
             </a>
-            <a
-              href="mailto:karventhanp27042000@gmail.com"
-              className="text-gray-600 dark:text-gray-400 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors hover:scale-110 transform"
-            >
-              <Mail size={24} />
+            <a href={`mailto:${profile.email}`} className="break-all hover:text-blue-700 dark:hover:text-blue-400">
+              {profile.email}
             </a>
           </div>
         </div>
+
+        <div className="order-first w-40 shrink-0 sm:w-52 md:order-last md:w-72 lg:w-80">
+          <img
+            src={profile.photo}
+            alt={profile.name}
+            className="aspect-[4/5] w-full rounded-2xl bg-stone-100 object-cover dark:bg-stone-900"
+          />
+        </div>
       </div>
 
-      {/* Scroll indicator */}
-      <button
-        onClick={() => scrollToSection('about')}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-cyan-500 dark:text-cyan-400 animate-bounce"
-      >
-        <ArrowDown size={32} />
-      </button>
+      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-stone-200 bg-stone-200 lg:grid-cols-4 dark:border-stone-800 dark:bg-stone-800">
+        {stats.map((stat) => (
+          <div key={stat.label} className="bg-white p-5 sm:p-7 dark:bg-stone-950">
+            <p className="text-2xl font-bold tracking-tight sm:text-4xl">{stat.value}</p>
+            <p className="mt-1.5 text-sm text-stone-600 dark:text-stone-400">{stat.label}</p>
+          </div>
+        ))}
+      </div>
     </section>
   );
 };

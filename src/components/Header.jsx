@@ -1,144 +1,87 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Menu, X, Sun, Moon } from 'lucide-react';
-import { Button } from './ui/button';
 import { useTheme } from '../context/ThemeContext';
+import { profile } from '../data/portfolio';
+
+const links = [
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'contact', label: 'Contact' },
+];
 
 const Header = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const scrollToSection = (id) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setIsMobileMenuOpen(false);
-    }
-  };
-
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/80 dark:bg-[#0a0a0f]/80 backdrop-blur-md border-b border-gray-200 dark:border-cyan-500/10'
-          : 'bg-transparent'
-      }`}
-    >
-      <nav className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
+    <header className="sticky top-0 z-50 border-b border-stone-200 bg-white/90 backdrop-blur dark:border-stone-800 dark:bg-stone-950/90">
+      <nav className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-3 sm:px-6">
+        <a href="#top" className="text-lg font-bold tracking-tight">
+          {profile.name}
+        </a>
+
+        <div className="flex items-center gap-2 sm:gap-6">
+          <div className="hidden items-center gap-6 text-[15px] text-stone-600 md:flex dark:text-stone-400">
+            {links.map((link) => (
+              <a key={link.id} href={`#${link.id}`} className="hover:text-blue-700 dark:hover:text-blue-400">
+                {link.label}
+              </a>
+            ))}
+          </div>
+
           <button
-            onClick={() => scrollToSection('hero')}
-            className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent hover:scale-105 transition-transform"
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="flex h-11 w-11 items-center justify-center rounded-lg border border-stone-200 hover:bg-stone-100 dark:border-stone-800 dark:hover:bg-stone-900"
           >
-            {'<Dev />'}
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            <button
-              onClick={() => scrollToSection('about')}
-              className="text-gray-700 dark:text-gray-300 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors"
-            >
-              About
-            </button>
-            <button
-              onClick={() => scrollToSection('experience')}
-              className="text-gray-700 dark:text-gray-300 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors"
-            >
-              Experience
-            </button>
-            <button
-              onClick={() => scrollToSection('skills')}
-              className="text-gray-700 dark:text-gray-300 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors"
-            >
-              Skills
-            </button>
-            <button
-              onClick={() => scrollToSection('projects')}
-              className="text-gray-700 dark:text-gray-300 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors"
-            >
-              Projects
-            </button>
-            
-            {/* Theme Toggle */}
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
-              aria-label="Toggle theme"
-            >
-              {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
-            </button>
-            
-            <Button
-              onClick={() => scrollToSection('contact')}
-              className="bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-600 hover:to-emerald-600 text-white border-none"
-            >
-              Contact
-            </Button>
-          </div>
+          <a
+            href={profile.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden rounded-lg bg-stone-950 px-4 py-2.5 text-sm font-semibold text-white hover:bg-stone-800 sm:inline-flex dark:bg-white dark:text-stone-950 dark:hover:bg-stone-200"
+          >
+            Resume
+          </a>
 
-          {/* Mobile Menu Button */}
-          <div className="flex items-center gap-3 md:hidden">
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300"
-              aria-label="Toggle theme"
-            >
-              {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
-            </button>
-            <button
-              className="text-gray-700 dark:text-gray-300"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            >
-              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            className="flex h-11 w-11 items-center justify-center rounded-lg md:hidden"
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
         </div>
-
-        {/* Mobile Navigation */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 space-y-4">
-            <button
-              onClick={() => scrollToSection('about')}
-              className="block w-full text-left text-gray-700 dark:text-gray-300 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors"
-            >
-              About
-            </button>
-            <button
-              onClick={() => scrollToSection('experience')}
-              className="block w-full text-left text-gray-700 dark:text-gray-300 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors"
-            >
-              Experience
-            </button>
-            <button
-              onClick={() => scrollToSection('skills')}
-              className="block w-full text-left text-gray-700 dark:text-gray-300 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors"
-            >
-              Skills
-            </button>
-            <button
-              onClick={() => scrollToSection('projects')}
-              className="block w-full text-left text-gray-700 dark:text-gray-300 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors"
-            >
-              Projects
-            </button>
-            <Button
-              onClick={() => scrollToSection('contact')}
-              className="w-full bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-600 hover:to-emerald-600 text-white border-none"
-            >
-              Contact
-            </Button>
-          </div>
-        )}
       </nav>
+
+      {open && (
+        <div className="border-t border-stone-200 px-5 pb-5 pt-2 md:hidden dark:border-stone-800">
+          {links.map((link) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              onClick={() => setOpen(false)}
+              className="block py-3 text-base text-stone-700 dark:text-stone-300"
+            >
+              {link.label}
+            </a>
+          ))}
+          <a
+            href={profile.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 flex justify-center rounded-lg bg-stone-950 px-4 py-3 text-sm font-semibold text-white dark:bg-white dark:text-stone-950"
+          >
+            Resume
+          </a>
+        </div>
+      )}
     </header>
   );
 };

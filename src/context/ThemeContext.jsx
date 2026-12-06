@@ -11,12 +11,14 @@ export const useTheme = () => {
 };
 
 export const ThemeProvider = ({ children }) => {
-  const [theme, setTheme] = useState('dark');
+  const [theme, setTheme] = useState('light');
   const [usePhoto, setUsePhoto] = useState(false); // Toggle between photo and icon
 
   useEffect(() => {
     // Load theme from localStorage
-    const savedTheme = localStorage.getItem('theme') || 'dark';
+    // Saved choice first, otherwise follow the visitor's system setting
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const savedTheme = localStorage.getItem('theme') || (prefersDark ? 'dark' : 'light');
     const savedUsePhoto = localStorage.getItem('usePhoto') === 'true';
     setTheme(savedTheme);
     setUsePhoto(savedUsePhoto);
